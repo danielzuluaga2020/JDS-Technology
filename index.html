@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JDS Technology | Accesorios Premium Apple</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0071e3;
+      --primary-hover: #0058b0;
+      --accent: #30d158;
+      --negro: #111;
+      --bg: #f2f2f7;
+      --bg-card: #ffffff;
+      --texto: #1c1c1e;
+      --texto-suave: #8e8e93;
+      --borde: #e0e0e5;
+      --sombra: 0 4px 24px rgba(0,0,0,0.06);
+      --sombra-hover: 0 16px 40px rgba(0,0,0,0.13);
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 20px;
+    }
+    [data-theme="dark"] {
+      --bg: #0a0a0f;
+      --bg-card: #18181f;
+      --texto: #f0f0f5;
+      --texto-suave: #8e8e93;
+      --borde: #2c2c3a;
+      --sombra: 0 4px 24px rgba(0,0,0,0.4);
+      --sombra-hover: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); font-family:var(--font-body); color:var(--texto); overflow-x:hidden; transition:background .3s,color .3s; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:var(--primary); border-radius:3px; }
+
+    /* HEADER */
+    header {
+      background:rgba(242,242,247,0.82);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      padding:0 5%;
+      height:64px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      border-bottom:1px solid var(--borde);
+      transition:background .3s;
+    }
+    [data-theme="dark"] header { background:rgba(10,10,15,0.85); }
+    .logo-block { font-family:var(--font-head); font-size:21px; font-weight:800; letter-spacing:-0.5px; display:flex; align-items:center; gap:8px; }
+    .logo-dot { width:8px; height:8px; background:var(--primary); border-radius:50%; display:inline-block; }
+    .logo-accent { color:var(--primary); }
+    .header-nav { display:flex; gap:28px; }
+    .header-nav a { font-size:14px; font-weight:500; color:var(--texto-suave); text-decoration:none; transition:color .2s; }
+    .header-nav a:hover { color:var(--texto); }
+    .header-actions { display:flex; gap:12px; align-items:center; }
+    .btn-tema { background:transparent; color:var(--texto); border:none; font-size:18px; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; transition:background .2s; }
+    .btn-tema:hover { background:var(--borde); }
+    .btn-carrito-header {
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:8px 18px;
+      border-radius:40px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      transition:background .2s,transform .1s;
+      font-family:var(--font-body);
+    }
+    .btn-carrito-header:hover { background:var(--primary-hover); transform:scale(1.03); }
+    #carrito-count {
+      background:white;
+      color:var(--primary);
+      border-radius:50%;
+      width:20px; height:20px;
+      font-size:11px;
+      font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* HERO */
+    .hero {
+      min-height:520px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background-image:url('speed-internet-technology-background.png');
+      background-size:cover;
+      background-position:center;
+      filter:brightness(0.35) saturate(1.3);
+      transform:scale(1.04);
+      transition:transform 8s ease;
+    }
+    .hero:hover .hero-bg { transform:scale(1.0); }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg, rgba(0,113,227,0.25) 0%, rgba(0,0,0,0.5) 100%); }
+    .hero-content { position:relative; z-index:2; padding:0 8%; max-width:680px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+      color:white; font-size:13px; font-weight:600;
+      padding:6px 14px; border-radius:40px;
+      margin-bottom:22px;
+    }
+    .hero-badge-dot { width:7px; height:7px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .hero-content h1 {
+      font-family:var(--font-head);
+      font-size:clamp(38px, 6vw, 70px);
+      font-weight:800;
+      color:white;
+      line-height:1.07;
+      letter-spacing:-2px;
+      margin-bottom:18px;
+    }
+    .hero-content h1 em { font-style:normal; color:#60aeff; }
+    .hero-content p { color:rgba(255,255,255,0.75); font-size:17px; line-height:1.6; margin-bottom:32px; max-width:480px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-hero-primary {
+      background:var(--primary);
+      color:white; border:none;
+      padding:14px 30px;
+      border-radius:14px;
+      font-weight:700; font-size:15px;
+      cursor:pointer;
+      font-family:var(--font-body);
+      transition:background .2s, transform .2s;
+    }
+    .btn-hero-primary:hover { background:#0058b0; transform:translateY(-2px); }
+    .btn-hero-secondary {
+      background:rgba(255,255,255,0.12);
+      color:white; border:1px solid rgba(255,255,255,0.3);
+      padding:14px 30px;
+      border-radius:14px;
+      font-weight:600; font-size:15px;
+      cursor:pointer;
+      font-family:var(--font-body);
+      backdrop-filter:blur(10px);
+      transition:background .2s;
+    }
+    .btn-hero-secondary:hover { background:rgba(255,255,255,0.22); }
+
+
+    /* BANNER OFERTA */
+    .banner-oferta {
+      background:linear-gradient(90deg, #0071e3, #005bb5);
+      padding:14px 5%;
+      text-align:center;
+      color:white;
+      font-size:14px;
+      font-weight:600;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .banner-tag { background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:40px; font-size:12px; }
+
+    /* CATEGORÍAS RÁPIDAS */
+    .quick-cats { padding:48px 5% 0; max-width:1300px; margin:0 auto; }
+    .quick-cats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:16px; }
+    .cat-card {
+      background:var(--bg-card);
+      border-radius:var(--radius);
+      padding:24px 16px;
+      text-align:center;
+      cursor:pointer;
+      border:2px solid transparent;
+      transition:all .25s;
+      box-shadow:var(--sombra);
+    }
+    .cat-card:hover, .cat-card.activo { border-color:var(--primary); transform:translateY(-3px); box-shadow:var(--sombra-hover); }
+    .cat-icon { font-size:32px; margin-bottom:10px; }
+    .cat-card h4 { font-family:var(--font-head); font-size:15px; font-weight:700; }
+    .cat-card p { font-size:12px; color:var(--texto-suave); margin-top:2px; }
+
+    /* SECCIÓN CATÁLOGO */
+    .container { max-width:1300px; margin:0 auto; padding:50px 5%; }
+    .section-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:16px; }
+    .section-title { font-family:var(--font-head); font-size:32px; font-weight:800; letter-spacing:-1px; }
+    .section-sub { color:var(--texto-suave); font-size:14px; margin-top:4px; }
+    .sort-select {
+      background:var(--bg-card); color:var(--texto); border:1px solid var(--borde);
+      padding:8px 14px; border-radius:10px; font-family:var(--font-body);
+      font-size:13px; cursor:pointer;
+    }
+
+    /* BÚSQUEDA */
+    .search-wrap { position:relative; max-width:420px; margin-bottom:28px; }
+    .search-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--texto-suave); width:18px; }
+    #buscar {
+      width:100%; padding:13px 14px 13px 44px;
+      border-radius:14px; border:1px solid var(--borde);
+      background:var(--bg-card); color:var(--texto);
+      font-family:var(--font-body); font-size:14px;
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+    }
+    #buscar:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(0,113,227,0.12); }
+
+    /* GRILLA */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:22px; }
+
+    /* TARJETA */
+    .card {
+      background:var(--bg-card);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--sombra);
+      display:flex; flex-direction:column;
+      transition:transform .3s, box-shadow .3s;
+      animation:fadeUp .5s ease backwards;
+      border:1px solid var(--borde);
+      position:relative;
+    }
+    .card:hover { transform:translateY(-6px); box-shadow:var(--sombra-hover); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    .card-badge {
+      position:absolute; top:14px; left:14px;
+      background:var(--primary); color:white;
+      font-size:11px; font-weight:700;
+      padding:3px 10px; border-radius:20px;
+      z-index:1;
+    }
+    .card-badge.new { background:#30d158; }
+    .card-badge.hot { background:#ff453a; }
+
+    .card-img-wrap {
+      height:200px;
+      background:var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; overflow:hidden; padding:20px;
+      position:relative;
+    }
+    .card img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .4s cubic-bezier(.17,.67,.39,1.3); }
+    .card:hover img { transform:scale(1.08); }
+
+    .card-body { padding:18px; display:flex; flex-direction:column; flex:1; }
+    .card-cat { font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px; }
+    .card h3 { font-family:var(--font-head); font-size:16px; font-weight:700; margin-bottom:8px; line-height:1.3; }
+    .card-meta { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+    .card-tag { font-size:11px; background:var(--bg); color:var(--texto-suave); padding:3px 10px; border-radius:20px; border:1px solid var(--borde); }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:auto; }
+    .precio { font-family:var(--font-head); font-weight:800; color:var(--texto); font-size:20px; }
+    .card-btns { display:flex; gap:8px; margin-top:14px; }
+    .card-btns button { flex:1; padding:10px; border-radius:12px; border:none; font-weight:700; cursor:pointer; font-family:var(--font-body); font-size:13px; transition:all .2s; }
+    .btn-add { background:var(--primary); color:white; }
+    .btn-add:hover { background:var(--primary-hover); }
+    .btn-view { background:var(--bg); color:var(--texto); border:1px solid var(--borde)!important; }
+    .btn-view:hover { background:var(--borde); }
+
+    /* SECCIÓN FEATURES */
+    .features-section {
+      background:var(--bg-card);
+      border-top:1px solid var(--borde);
+      border-bottom:1px solid var(--borde);
+      padding:60px 5%;
+      margin:30px 0;
+    }
+    .features-grid { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; }
+    .feature-item { text-align:center; }
+    .feature-icon {
+      width:60px; height:60px;
+      background:linear-gradient(135deg, var(--primary), #005bb5);
+      border-radius:18px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:26px; margin:0 auto 16px;
+      box-shadow:0 8px 20px rgba(0,113,227,0.25);
+    }
+    .feature-item h4 { font-family:var(--font-head); font-size:17px; font-weight:700; margin-bottom:6px; }
+    .feature-item p { font-size:14px; color:var(--texto-suave); line-height:1.6; }
+
+
+
+    /* MODAL */
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(8px); z-index:2000; align-items:center; justify-content:center; padding:20px; }
+    .modal-content {
+      background:var(--bg-card);
+      border-radius:28px;
+      max-width:860px; width:100%;
+      display:grid; grid-template-columns:1fr 1fr;
+      overflow:hidden;
+      position:relative;
+      animation:fadeUp .3s ease;
+      box-shadow:0 30px 80px rgba(0,0,0,0.3);
+      max-height:90vh;
+    }
+    .modal-img-col {
+      background:var(--bg);
+      padding:32px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    }
+    #modal-img { max-width:100%; max-height:260px; object-fit:contain; }
+    .modal-thumbs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .modal-thumb {
+      width:52px; height:52px; border-radius:10px;
+      background:var(--bg-card); border:2px solid var(--borde);
+      overflow:hidden; cursor:pointer; padding:4px;
+      display:flex; align-items:center; justify-content:center;
+      transition:border-color .2s;
+    }
+    .modal-thumb:hover, .modal-thumb.active { border-color:var(--primary); }
+    .modal-thumb img { max-width:100%; max-height:100%; object-fit:contain; }
+    .modal-info-col { padding:32px; display:flex; flex-direction:column; overflow-y:auto; }
+    .modal-info-col h2 { font-family:var(--font-head); font-size:24px; font-weight:800; margin-bottom:4px; }
+    .modal-info-col h3 { color:var(--primary); font-family:var(--font-head); font-size:26px; font-weight:800; margin-bottom:20px; }
+    .specs { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+    .spec-line { display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--borde); }
+    .spec-line span:first-child { color:var(--texto-suave); }
+    .spec-line span:last-child { font-weight:600; }
+    .close-modal { position:absolute; top:16px; right:16px; background:var(--bg); border:none; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:bold; color:var(--texto); font-size:16px; display:flex; align-items:center; justify-content:center; transition:background .2s; z-index:1; }
+    .close-modal:hover { background:var(--borde); }
+    .btn-modal-add { margin-top:auto; padding:16px; background:var(--primary); color:white; border:none; border-radius:16px; font-weight:700; font-size:15px; cursor:pointer; font-family:var(--font-body); transition:background .2s; }
+    .btn-modal-add:hover { background:var(--primary-hover); }
+
+    /* CARRITO LATERAL */
+    #cart-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:3000; }
+    #cart-sidebar {
+      position:fixed; top:0; right:-420px; width:100%; max-width:380px; height:100%;
+      background:var(--bg-card); z-index:3001; transition:right .35s cubic-bezier(.4,0,.2,1);
+      display:flex; flex-direction:column;
+      box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+    }
+    #cart-sidebar.open { right:0; }
+    .cart-header { padding:22px 24px; border-bottom:1px solid var(--borde); display:flex; justify-content:space-between; align-items:center; }
+    .cart-header h3 { font-family:var(--font-head); font-size:20px; font-weight:800; }
+    .cart-items { flex:1; overflow-y:auto; padding:20px 24px; }
+    .cart-item { display:flex; gap:14px; margin-bottom:20px; align-items:flex-start; padding-bottom:18px; border-bottom:1px solid var(--borde); }
+    .cart-item img { width:64px; height:64px; object-fit:contain; background:var(--bg); border-radius:12px; padding:6px; flex-shrink:0; }
+    .cart-item-info { flex:1; }
+    .cart-item-info h4 { font-size:14px; font-weight:600; margin-bottom:3px; }
+    .cart-item-info p { color:var(--primary); font-weight:700; font-size:14px; margin-bottom:8px; }
+    .qty-controls { display:flex; gap:8px; align-items:center; }
+    .qty-btn { border:1px solid var(--borde); background:var(--bg); width:26px; height:26px; border-radius:8px; cursor:pointer; color:var(--texto); font-weight:700; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .qty-btn:hover { background:var(--borde); }
+    .cart-footer { padding:20px 24px; border-top:1px solid var(--borde); }
+    .cart-total { display:flex; justify-content:space-between; font-weight:800; font-size:18px; margin-bottom:16px; font-family:var(--font-head); }
+    .btn-checkout {
+      width:100%; padding:16px;
+      background:linear-gradient(135deg, #25d366, #128c7e);
+      color:white; border:none; border-radius:16px;
+      font-weight:700; font-size:15px; cursor:pointer;
+      font-family:var(--font-body);
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      transition:opacity .2s, transform .2s;
+    }
+    .btn-checkout:hover { opacity:.9; transform:scale(1.02); }
+
+    /* TOAST */
+    #toast-container { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:center; }
+    .toast {
+      background:var(--negro); color:white;
+      padding:12px 22px; border-radius:12px;
+      display:flex; gap:8px; align-items:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.25);
+      animation:fadeUp .3s ease;
+      font-size:14px; font-weight:500;
+      white-space:nowrap;
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--bg-card);
+      border-top:1px solid var(--borde);
+      padding:50px 5% 30px;
+    }
+    .footer-grid { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+    .footer-brand .logo-block { font-size:22px; margin-bottom:12px; }
+    .footer-brand p { font-size:14px; color:var(--texto-suave); line-height:1.7; max-width:260px; }
+    .footer-social { display:flex; gap:10px; margin-top:20px; }
+    .social-btn { width:36px; height:36px; border-radius:10px; background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; border:1px solid var(--borde); transition:background .2s; }
+    .social-btn:hover { background:var(--primary); }
+    .footer-col h5 { font-family:var(--font-head); font-weight:700; font-size:15px; margin-bottom:14px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .footer-col ul li a { font-size:14px; color:var(--texto-suave); text-decoration:none; transition:color .2s; }
+    .footer-col ul li a:hover { color:var(--primary); }
+    .footer-bottom { max-width:1300px; margin:0 auto; padding-top:20px; border-top:1px solid var(--borde); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-bottom p { font-size:13px; color:var(--texto-suave); }
+    .footer-badges { display:flex; gap:8px; }
+    .badge { font-size:11px; background:var(--bg); border:1px solid var(--borde); padding:4px 10px; border-radius:20px; color:var(--texto-suave); }
+
+    /* EMPTY STATE */
+    .empty-state { grid-column:1/-1; text-align:center; padding:60px 20px; }
+    .empty-state p { color:var(--texto-suave); font-size:16px; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .header-nav { display:none; }
+      .modal-content { grid-template-columns:1fr; max-height:85vh; overflow-y:auto; }
+      .modal-img-col { height:220px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .garantia-card { padding:32px; }
+    }
+    @media(max-width:600px) {
+      .hero { min-height:420px; }
+      .hero-content h1 { font-size:34px; }
+      .hero-stats { display:none; }
+      .footer-grid { grid-template-columns:1fr; gap:24px; }
+      .banner-oferta { font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-block">
+      <span class="logo-dot"></span>
+      <span>JDS </span><span class="logo-accent">TECHNOLOGY</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#features">Nosotros</a>
+      <a href="#features">Garantía</a>
+      <a href="#footer">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-tema" onclick="toggleTema()" id="btn-tema">🌙</button>
+      <button class="btn-carrito-header" onclick="abrirCarrito()">
+        🛒 <span id="carrito-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER OFERTA -->
+  <div class="banner-oferta">
+    <span class="banner-tag">🔥 OFERTA</span>
+    Envío gratis en pedidos mayores a $150.000 · Paga contra entrega en Montería
+    <span class="banner-tag">⚡ Hoy</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Accesorios Originales & Premium
+      </div>
+      <h1>Sonido que <em>te lleva</em> a otro nivel</h1>
+      <p>AirPods, cargadores y protección para tu iPhone. Calidad garantizada, entregas en Montería y toda Colombia.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
+        <button class="btn-hero-secondary" onclick="abrirCarrito()">Mi Carrito 🛒</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS RÁPIDAS -->
+  <div class="quick-cats">
+    <div class="quick-cats-grid">
+      <div class="cat-card activo" onclick="selCat('Todos', this)">
+        <div class="cat-icon">🎧</div>
+        <h4>Todos</h4>
+        <p>Ver todo</p>
+      </div>
+      <div class="cat-card" onclick="selCat('Audio', this)">
+        <div class="cat-icon">🎵</div>
+        <h4>Audio</h4>
+        <p>AirPods & más</p>
+      </div>
+      <div class="cat-card" onclick="selCat('Proteccion', this)">
+        <div class="cat-icon">🛡️</div>
+        <h4>Protección</h4>
+        <p>Cases & vidrios</p>
+      </div>
+      <div class="cat-card" onclick="selCat('Carga', this)">
+        <div class="cat-icon">⚡</div>
+        <h4>Carga</h4>
+        <p>MagSafe & más</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section class="container" id="catalogo">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Catálogo</h2>
+        <p class="section-sub">Accesorios originales al mejor precio</p>
+      </div>
+      <select class="sort-select" id="sort-select" onchange="ordenar()">
+        <option value="default">Ordenar por</option>
+        <option value="precio-asc">Precio: Menor a Mayor</option>
+        <option value="precio-desc">Precio: Mayor a Menor</option>
+        <option value="nombre">Nombre A-Z</option>
+      </select>
+    </div>
+
+    <div class="search-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+      </svg>
+      <input type="text" id="buscar" placeholder="Buscar AirPods, cargadores, cases..." onkeyup="filtrarProductos()">
+    </div>
+
+    <div class="grid" id="grid-productos"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚀</div>
+        <h4>Entrega Rápida</h4>
+        <p>Entrega el mismo día en Montería. Envíos a todo Colombia en 24-48h.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">✅</div>
+        <h4>Productos Originales</h4>
+        <p>Solo trabajamos con accesorios certificados de la más alta calidad.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <h4>Soporte 24/7</h4>
+        <p>Resolvemos tus dudas por WhatsApp a cualquier hora del día.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <h4>Pago Seguro</h4>
+        <p>Paga contra entrega, transferencia o por Nequi. Sin complicaciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE DETALLES -->
+  <div id="modal" class="modal" onclick="if(event.target===this)cerrarModal()">
+    <div class="modal-content">
+      <button class="close-modal" onclick="cerrarModal()">✕</button>
+      <div class="modal-img-col">
+        <img id="modal-img" src="" alt="">
+        <div class="modal-thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal-info-col">
+        <span id="modal-cat" style="font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block"></span>
+        <h2 id="modal-nombre">Nombre</h2>
+        <h3 id="modal-precio">$0</h3>
+        <div class="specs" id="modal-specs"></div>
+        <button class="btn-modal-add" id="modal-btn-add">🛒 Agregar al Carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL -->
+  <div id="cart-overlay" onclick="cerrarCarrito()"></div>
+  <aside id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Mi Carrito 🛒</h3>
+      <button class="close-modal" style="position:static" onclick="cerrarCarrito()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="text-align:center;color:var(--texto-suave);margin-top:30px;font-size:15px;">El carrito está vacío</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-valor">$0</span>
+      </div>
+      <button class="btn-checkout" onclick="enviarWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.553 4.112 1.524 5.837L.057 23.5l5.806-1.524A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.52-5.17-1.424l-.371-.22-3.444.904.921-3.362-.242-.389A9.937 9.937 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast-container"></div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-block"><span class="logo-dot"></span>JD <span class="logo-accent">TECHNOLOGY</span></div>
+        <p>Tu tienda de confianza para accesorios premium Apple en Montería y toda Colombia. Calidad, precio y servicio sin igual.</p>
+        <div class="footer-social">
+          <div class="social-btn" title="WhatsApp">📱</div>
+          <div class="social-btn" title="Instagram">📸</div>
+          <div class="social-btn" title="Facebook">👥</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Productos</h5>
+        <ul>
+          <li><a href="#">AirPods</a></li>
+          <li><a href="#">AirPods Pro</a></li>
+          <li><a href="#">AirPods Max</a></li>
+          <li><a href="#">Cargadores</a></li>
+          <li><a href="#">Cases iPhone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Información</h5>
+        <ul>
+          <li><a href="#">Garantía</a></li>
+          <li><a href="#">Cómo Comprar</a></li>
+          <li><a href="#">Métodos de Pago</a></li>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/573116600234">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Montería, Córdoba</a></li>
+          <li><a href="#">Colombia 🇨🇴</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JDS Technology · Todos los derechos reservados</p>
+      <div class="footer-badges">
+        <span class="badge">🔒 Pago Seguro</span>
+        <span class="badge">📦 Envío Rápido</span>
+        <span class="badge">✅ Garantizado</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // PRODUCTOS
+    const productos = [
+      {
+        id: "airpods-4",
+        nombre: "AirPods 4",
+        categoria: "Audio",
+        badge: "new",
+        badgeText: "Nuevo",
+        precio: "$85.000",
+        precioNum: 85000,
+        tags: ["ANC", "USB-C", "Bluetooth 5.3"],
+        img: "img/AirpodsPro 4/airpods401_2.jpg",
+        galeria: ["img/AirpodsPro 4/airpods401_2.jpg", "img/AirpodsPro 4/audifonos-1.png","img/AirpodsPro 4/audifonos-2.png","img/AirpodsPro 4/audifonos-3.png"],
+        detalles: { Tipo:"In-Ear", Conexión:"Bluetooth 5.3", Batería:"30 Horas", Cancelación:"Activa (ANC)", Carga:"USB-C", Color:"Blanco" }
+      },
+      {
+        id: "airpods-pro-3",
+        nombre: "AirPods Pro 3",
+        categoria: "Audio",
+        badge: "hot",
+        badgeText: "🔥 Top",
+        precio: "$65.000",
+        precioNum: 65000,
+        tags: ["ANC", "MagSafe", "H2 Chip"],
+        img: "img/Airpods Pro 3/3.webp",
+        galeria: ["img/Airpods Pro 3/3.webp", "img/Airpods Pro 3/pro 3.webp", "img/Airpods Pro 3/air3.webp" ],
+        detalles: { Tipo:"In-Ear", Chip:"H2", Conexión:"Bluetooth 5.3", Batería:"30 Horas", Cancelación:"Activa", Carga:"MagSafe / USB-C", Color:"Blanco" }
+      },
+      {
+        id: "airpods-max",
+        nombre: "AirPods Max",
+        categoria: "Audio",
+        badge: "",
+        precio: "$120.000",
+        precioNum: 120000,
+        tags: ["Over-Ear", "ANC", "Premium"],
+        img: "img/Airpods Max/Airpods Max.png",
+        galeria: ["img/Airpods Max/Airpods Max.png"],
+        detalles: { Tipo:"Over-Ear", Conexión:"Bluetooth 5.0", Batería:"20 Horas", Color:"Silver/Negro" }
+      },
+      {
+        id: "case-silicone",
+        nombre: "Silicone Case iPhone",
+        categoria: "Proteccion",
+        badge: "",
+        precio: "$30.000",
+        precioNum: 30000,
+        tags: ["MagSafe", "Varios colores"],
+        img: "img/Case Silicone/case.jpg",
+        galeria: ["img/Case Silicone/case.jpg"],
+        detalles: { Material:"Silicona", Soporte:"MagSafe", Compatibilidad:"Varios Modelos", Color:"12 Colores disponibles" }
+      },
+      {
+        id: "vidrio",
+        nombre: "Vidrio Templado ",
+        categoria: "Proteccion",
+        badge: "",
+        precio: "$15.000",
+        precioNum: 15000,
+        tags: ["9D", "Anti-caída"],
+        img: "img/Vidrio Templado/vidrio.png",
+        galeria: ["img/Vidrio Templado/vidrio.png"],
+        detalles: { Tipo:"Protector 9D", Material:"Cristal Templado", Compatibilidad:"Todos los iPhone", Color:"Transparente" }
+      },
+      {
+        id: "magsafe",
+        nombre: "Cargador MagSafe",
+        categoria: "Carga",
+        badge: "",
+        precio: "$120.000",
+        precioNum: 120000,
+        tags: ["15W", "Inalámbrico"],
+        img: "img/Mag Safe/Mag Ssafe.png",
+        galeria: ["img/Mag Safe/Mag Ssafe.png"],
+        detalles: { Tipo:"Inalámbrico", Potencia:"15W", Compatibilidad:"iPhone 12+", Color:"Blanco/Plata" }
+      },
+      {
+        id: "cubo-20w",
+        nombre: "Adaptador 20W USB-C",
+        categoria: "Carga",
+        badge: "",
+        precio: "$25.000",
+        precioNum: 25000,
+        tags: ["USB-C", "Carga Rápida"],
+        img: "img/Cubo De Carga/cubo de carga.png",
+        galeria: ["img/Cubo De Carga/cubo de carga.png"],
+        detalles: { Tipo:"Cubo Pared", Puerto:"USB-C", Potencia:"20W", Color:"Blanco" }
+      },
+      {
+        id: "cargador-iphone-completo-Cajarosada",
+        nombre: "Cargador Completo iPhone Caja Rosada",
+        categoria: "Carga",
+        badge: "new",
+        badgeText: "Nuevo",
+        precio: "$45.000",
+        precioNum: 45000,
+        tags: ["USB-C a Lightning", "20W", "Cable incluido"],
+        img: "img/Cargador Caja Rosada/Cajarosada.webp",
+        galeria: ["img/Cargador Caja Rosada/Cajarosada.webp"],
+        detalles: { Incluye:"Cubo 20W + Cable USB-C a Lightning", Potencia:"20W Carga Rápida", Cable:"1 metro trenzado", Compatibilidad:"iPhone 5 al 15", Color:"Blanco" }
+      },
+      {
+        id: "cable-usb-c",
+        nombre: "Cable USB-C a USB-C",
+        categoria: "Carga",
+        badge: "",
+        precio: "$18.000",
+        precioNum: 18000,
+        tags: ["USB-C", "Trenzado", "1m"],
+        img: "img/Cable Tipo C/cable tipo c.webp",
+        galeria: ["img/Cable Tipo C/cable tipo c.webp"],
+        detalles: { Tipo:"Cable USB-C a USB-C", Longitud:"1 metro", Material:"Trenzado nylon", Carga:"Hasta 60W", Compatibilidad:"iPhone 15+, iPad, AirPods Pro", Color:"Blanco" }
+      },
+      {
+        id: "otros",
+        nombre: "Otros",
+        categoria: "Pregunte por lo que no vea",
+        badge: "",
+        precio: "$00",
+        precioNum: .0000,
+        tags: ["Pregunta por lo que no veas"],
+        img: "img/Captura de pantalla 2026-06-06 222131.png",
+        galeria: ["img/Captura de pantalla 2026-06-06 222131.png"],
+        detalles: { }
+      }
+    ];
+
+    let carrito = [];
+    let filtroActual = "Todos";
+    let listaFiltrada = [...productos];
+
+    // RENDERIZAR
+    function renderizarCatálogo(lista) {
+      const grid = document.getElementById("grid-productos");
+      grid.innerHTML = "";
+      if(lista.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><p>😕 No se encontraron productos.</p></div>`;
+        return;
+      }
+      lista.forEach((prod, i) => {
+        const tags = (prod.tags || []).map(t => `<span class="card-tag">${t}</span>`).join("");
+        const badge = prod.badge ? `<div class="card-badge ${prod.badge}">${prod.badgeText}</div>` : "";
+        grid.innerHTML += `
+          <div class="card" style="animation-delay:${i*0.06}s">
+            ${badge}
+            <div class="card-img-wrap" onclick="abrirDetalles('${prod.id}')">
+              <img src="${prod.img}" alt="${prod.nombre}" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${prod.categoria}</div>
+              <h3>${prod.nombre}</h3>
+              <div class="card-meta">${tags}</div>
+              <div class="precio">${prod.precio}</div>
+              <div class="card-btns">
+                <button class="btn-view" onclick="abrirDetalles('${prod.id}')">Ver más</button>
+                <button class="btn-add" onclick="agregarAlCarrito('${prod.id}')">+ Agregar</button>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    // FILTROS
+    function selCat(cat, el) {
+      filtroActual = cat;
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("activo"));
+      el.classList.add("activo");
+      ejecutarFiltros();
+    }
+
+    function filtrarProductos() { ejecutarFiltros(); }
+
+    function ejecutarFiltros() {
+      const txt = document.getElementById("buscar").value.toLowerCase();
+      listaFiltrada = productos.filter(p => {
+        const cat = filtroActual === "Todos" || p.categoria === filtroActual;
+        const tex = p.nombre.toLowerCase().includes(txt);
+        return cat && tex;
+      });
+      ordenar();
+    }
+
+    function ordenar() {
+      const val = document.getElementById("sort-select").value;
+      let lista = [...listaFiltrada];
+      if(val === "precio-asc") lista.sort((a,b) => a.precioNum - b.precioNum);
+      else if(val === "precio-desc") lista.sort((a,b) => b.precioNum - a.precioNum);
+      else if(val === "nombre") lista.sort((a,b) => a.nombre.localeCompare(b.nombre));
+      renderizarCatálogo(lista);
+    }
+
+    // MODAL
+    function abrirDetalles(id) {
+      const p = productos.find(x => x.id === id);
+      document.getElementById("modal-img").src = p.img;
+      document.getElementById("modal-nombre").innerText = p.nombre;
+      document.getElementById("modal-precio").innerText = p.precio;
+      document.getElementById("modal-cat").innerText = p.categoria;
+
+      // Thumbnails
+      const thumbsEl = document.getElementById("modal-thumbs");
+      thumbsEl.innerHTML = "";
+      const galeria = p.galeria && p.galeria.length ? p.galeria : [p.img];
+      const thumbNodes = [];
+      galeria.forEach((src, i) => {
+        const d = document.createElement("div");
+        d.className = "modal-thumb" + (i===0?" active":"");
+        d.innerHTML = `<img src="${src}" alt="" onerror="this.parentElement.style.display='none'">`;
+        d.onclick = () => {
+          document.getElementById("modal-img").src = src;
+          thumbNodes.forEach(t => t.classList.remove("active"));
+          d.classList.add("active");
+        };
+        thumbNodes.push(d);
+        thumbsEl.appendChild(d);
+      });
+
+      let specs = "";
+      for(const [k,v] of Object.entries(p.detalles)) {
+        specs += `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`;
+      }
+      document.getElementById("modal-specs").innerHTML = specs;
+      document.getElementById("modal-btn-add").onclick = () => { agregarAlCarrito(id); cerrarModal(); };
+      document.getElementById("modal").style.display = "flex";
+    }
+    function cerrarModal() { document.getElementById("modal").style.display = "none"; }
+
+    // CARRITO
+    function agregarAlCarrito(id) {
+      const p = productos.find(x => x.id === id);
+      const ex = carrito.find(i => i.id === id);
+      if(ex) ex.cantidad++; else carrito.push({...p, cantidad:1});
+      mostrarToast(`✅ ${p.nombre} agregado`);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const cont = document.getElementById("cart-items");
+      const badge = document.getElementById("carrito-count");
+      const total = document.getElementById("cart-total-valor");
+      cont.innerHTML = "";
+      let sum = 0, cant = 0;
+      if(carrito.length === 0) {
+        cont.innerHTML = `<p style="text-align:center;color:var(--texto-suave);margin-top:30px;font-size:15px;">El carrito está vacío</p>`;
+      } else {
+        carrito.forEach(item => {
+          sum += item.precioNum * item.cantidad;
+          cant += item.cantidad;
+          cont.innerHTML += `
+            <div class="cart-item">
+              <img src="${item.img}" alt="${item.nombre}">
+              <div class="cart-item-info">
+                <h4>${item.nombre}</h4>
+                <p>${item.precio}</p>
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="cambiarCant('${item.id}',-1)">−</button>
+                  <span>${item.cantidad}</span>
+                  <button class="qty-btn" onclick="cambiarCant('${item.id}',1)">+</button>
+                </div>
+              </div>
+            </div>`;
+        });
+      }
+      badge.innerText = cant;
+      total.innerText = "$" + sum.toLocaleString("es-CO");
+    }
+
+    function cambiarCant(id, d) {
+      const i = carrito.find(x => x.id === id);
+      if(i) { i.cantidad += d; if(i.cantidad <= 0) carrito = carrito.filter(x => x.id !== id); }
+      actualizarCarrito();
+    }
+
+    function abrirCarrito() {
+      document.getElementById("cart-sidebar").classList.add("open");
+      document.getElementById("cart-overlay").style.display = "block";
+    }
+    function cerrarCarrito() {
+      document.getElementById("cart-sidebar").classList.remove("open");
+      document.getElementById("cart-overlay").style.display = "none";
+    }
+
+    // WHATSAPP
+    function enviarWhatsApp() {
+      if(carrito.length === 0) { mostrarToast("⚠️ Agrega productos primero"); return; }
+      let msg = "Hola JD Technology, quiero hacer este pedido:%0A%0A";
+      let total = 0;
+      carrito.forEach(i => { msg += `- ${i.cantidad}x ${i.nombre} (${i.precio})%0A`; total += i.precioNum * i.cantidad; });
+      msg += `%0A*Total: $${total.toLocaleString("es-CO")}*`;
+      window.open(`https://wa.me/573116600234?text=${msg}`, "_blank");
+    }
+
+    // TOAST
+    function mostrarToast(msg) {
+      const c = document.getElementById("toast-container");
+      const t = document.createElement("div");
+      t.className = "toast"; t.innerText = msg;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity="0"; t.style.transition="opacity .3s"; setTimeout(()=>t.remove(),300); }, 2500);
+    }
+
+    // TEMA
+    function toggleTema() {
+      const h = document.documentElement;
+      const dark = h.getAttribute("data-theme") === "dark";
+      h.setAttribute("data-theme", dark ? "light" : "dark");
+      document.getElementById("btn-tema").innerText = dark ? "🌙" : "☀️";
+    }
+
+    // INIT
+    window.onload = () => renderizarCatálogo(productos);
+  </script>
+</body>
+</html>
